@@ -1,0 +1,6 @@
+{
+  "_id": "22422ffb-dd86-484d-afd1-321c93fb94e9",
+  "description": "This is sample multiline content.",
+  "name": "Test category",
+  "parent_category": "Sample parent_category for category"
+}

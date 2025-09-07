@@ -1,0 +1,10 @@
+{
+  "_id": "7191f2f6-efab-4bce-860c-72cfee92dc2f",
+  "created_by": "Sample created_by for stock_movement",
+  "movement_date": "2024-08-05",
+  "movement_type": "IN",
+  "notes": "This is sample multiline content.",
+  "quantity": 243,
+  "reference": "Sample reference for stock_movement",
+  "unit_cost": 336.3072722260578
+}

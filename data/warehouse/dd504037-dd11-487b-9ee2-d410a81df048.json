@@ -1,0 +1,15 @@
+{
+  "_id": "dd504037-dd11-487b-9ee2-d410a81df048",
+  "address": {
+    "city": "Sample city for object",
+    "location": {
+      "latitude": "-87.797911",
+      "longitude": "153.621852"
+    },
+    "street": "Sample street for object"
+  },
+  "code": "Sample code for warehouse",
+  "is_active": false,
+  "manager": "Sample manager for warehouse",
+  "name": "Test warehouse"
+}

@@ -1,0 +1,95 @@
+{
+  "22422ffb-dd86-484d-afd1-321c93fb94e9": {
+    "product": {
+      "ids": [
+        "b30405c8-0659-4cb6-b595-2e3dc2cd1e14"
+      ],
+      "relation_type": "has_many"
+    }
+  },
+  "2b834f58-4feb-4dd3-8f09-ff04a1d55806": {
+    "product": {
+      "ids": [
+        "ec19b133-58ba-41fd-8e08-772e73f32c8b",
+        "464a06ee-7661-42cf-b9e1-72b0a67a3fb9"
+      ],
+      "relation_type": "has_many"
+    }
+  },
+  "3eab244f-879a-4aa9-9712-b4f1605857f0": {
+    "product": {
+      "ids": [
+        "d356febb-c2b2-489d-b7f8-4546de8c7aeb",
+        "fc20ef94-7704-4c01-aeb0-97f149450313"
+      ],
+      "relation_type": "has_many"
+    }
+  },
+  "5c209467-b998-46ea-906a-716544dc3d81": {
+    "product": {
+      "ids": [
+        "8e2197fb-7ef6-42b8-90ae-d45eba699a9f",
+        "50d6a2ec-cd9b-4cc7-8976-9c6b7008ebf7",
+        "ec19b133-58ba-41fd-8e08-772e73f32c8b"
+      ],
+      "relation_type": "has_many"
+    }
+  },
+  "68d5cdce-98ba-48db-ae13-0693dba554fb": {
+    "product": {
+      "ids": [
+        "543980f0-a8ff-4d8c-967f-8cffada43e62",
+        "991210a3-7e4c-4f65-9d50-8cd8e0c92e33",
+        "50d6a2ec-cd9b-4cc7-8976-9c6b7008ebf7"
+      ],
+      "relation_type": "has_many"
+    }
+  },
+  "6b182688-f4cb-468a-a439-2f30cdb5a03b": {
+    "product": {
+      "ids": [
+        "ee6bdcec-26ba-461e-a86e-6f76007ecc01",
+        "5663f9ad-0832-4c65-8c37-772cfdfa52df",
+        "0ed0f1d4-3c5b-4558-9ba4-7f33093c95e3"
+      ],
+      "relation_type": "has_many"
+    }
+  },
+  "7e1ee145-1033-453d-8931-b534f1a1c32b": {
+    "product": {
+      "ids": [
+        "55fdc143-3c56-4784-b8e4-17b2766fa9f8",
+        "bf36101a-af3a-4567-a5c1-16541176748b"
+      ],
+      "relation_type": "has_many"
+    }
+  },
+  "a2171789-74f3-4a92-b136-26904e9c73bf": {
+    "product": {
+      "ids": [
+        "d49b9a40-722a-4e94-bee4-143b0fabff47",
+        "5663f9ad-0832-4c65-8c37-772cfdfa52df"
+      ],
+      "relation_type": "has_many"
+    }
+  },
+  "b7036dc5-008c-4aad-9c01-3e3c7a0fd368": {
+    "product": {
+      "ids": [
+        "2e613236-6ac9-42f5-ac76-19d67b41136b",
+        "87f32a6e-eeee-4689-8719-b9ff7b2b300e"
+      ],
+      "relation_type": "has_many"
+    }
+  },
+  "cf898a45-0b77-4865-aa28-502f36742232": {
+    "product": {
+      "ids": [
+        "46f06dc2-b155-4366-8e30-8ffa15183245",
+        "46cc7356-59a8-480b-ac15-72565647c4f9",
+        "d356febb-c2b2-489d-b7f8-4546de8c7aeb"
+      ],
+      "relation_type": "has_many"
+    }
+  }
+}

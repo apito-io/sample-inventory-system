@@ -1,0 +1,13 @@
+{
+  "_id": "2e613236-6ac9-42f5-ac76-19d67b41136b",
+  "barcode": "Sample barcode for product",
+  "description": "This is sample multiline content.",
+  "is_trackable": false,
+  "max_stock": 214,
+  "name": "Test product",
+  "reorder_level": 38,
+  "selling_price": 544.9345829972675,
+  "sku": "Sample sku for product",
+  "status": "Backordered",
+  "unit_cost": 305.07974172254114
+}

@@ -1,0 +1,686 @@
+{
+  "id": "inventory_system",
+  "name": "Inventory System",
+  "description": "Warehouse and inventory management with barcode scanning",
+  "schema": {
+    "models": [
+      {
+        "name": "product",
+        "fields": [
+          {
+            "identifier": "name",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true },
+            "serial": 1,
+            "label": "Product Name"
+          },
+          {
+            "identifier": "sku",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true, "unique": true },
+            "serial": 2,
+            "label": "SKU"
+          },
+          {
+            "identifier": "barcode",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "unique": true },
+            "serial": 3,
+            "label": "Barcode"
+          },
+          {
+            "identifier": "description",
+            "input_type": "string",
+            "field_type": "multiline",
+            "validation": {},
+            "serial": 4,
+            "label": "Description"
+          },
+          {
+            "identifier": "unit_cost",
+            "input_type": "double",
+            "field_type": "number",
+            "validation": { "required": true },
+            "serial": 5,
+            "label": "Unit Cost"
+          },
+          {
+            "identifier": "selling_price",
+            "input_type": "double",
+            "field_type": "number",
+            "validation": { "required": true },
+            "serial": 6,
+            "label": "Selling Price"
+          },
+          {
+            "identifier": "reorder_level",
+            "input_type": "int",
+            "field_type": "number",
+            "validation": { "required": true },
+            "serial": 7,
+            "label": "Reorder Level"
+          },
+          {
+            "identifier": "max_stock",
+            "input_type": "int",
+            "field_type": "number",
+            "validation": {},
+            "serial": 8,
+            "label": "Maximum Stock"
+          },
+          {
+            "identifier": "status",
+            "input_type": "string",
+            "field_type": "list",
+            "validation": {
+              "fixed_list_elements": [
+                "Active",
+                "Discontinued",
+                "Out of Stock",
+                "Backordered"
+              ]
+            },
+            "serial": 9,
+            "label": "Status"
+          },
+          {
+            "identifier": "is_trackable",
+            "input_type": "bool",
+            "field_type": "boolean",
+            "validation": {},
+            "serial": 10,
+            "label": "Track Inventory"
+          }
+        ],
+        "connections": [
+          {
+            "model": "category",
+            "relation": "has_one",
+            "type": "forward"
+          },
+          {
+            "model": "supplier",
+            "relation": "has_one",
+            "type": "forward",
+            "known_as": "primaryVendor"
+          },
+          {
+            "model": "stock_movement",
+            "relation": "has_many",
+            "type": "backward"
+          }
+        ],
+        "has_connections": true
+      },
+      {
+        "name": "category",
+        "fields": [
+          {
+            "identifier": "name",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true, "unique": true },
+            "serial": 1,
+            "label": "Category Name"
+          },
+          {
+            "identifier": "description",
+            "input_type": "string",
+            "field_type": "multiline",
+            "validation": {},
+            "serial": 2,
+            "label": "Description"
+          },
+          {
+            "identifier": "parent_category",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": {},
+            "serial": 3,
+            "label": "Parent Category"
+          }
+        ],
+        "connections": [
+          {
+            "model": "product",
+            "relation": "has_many",
+            "type": "backward"
+          }
+        ],
+        "has_connections": true
+      },
+      {
+        "name": "supplier",
+        "fields": [
+          {
+            "identifier": "company_name",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true },
+            "serial": 1,
+            "label": "Company Name"
+          },
+          {
+            "identifier": "contact_person",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true },
+            "serial": 2,
+            "label": "Contact Person"
+          },
+          {
+            "identifier": "email",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true },
+            "serial": 3,
+            "label": "Email"
+          },
+          {
+            "identifier": "phone",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true },
+            "serial": 4,
+            "label": "Phone"
+          },
+          {
+            "identifier": "address",
+            "input_type": "object",
+            "field_type": "object",
+            "sub_field_info": [
+              {
+                "identifier": "street",
+                "input_type": "string",
+                "field_type": "text",
+                "validation": { "required": true },
+                "serial": 1,
+                "label": "Street",
+                "parent_field": "address"
+              },
+              {
+                "identifier": "city",
+                "input_type": "string",
+                "field_type": "text",
+                "validation": { "required": true },
+                "serial": 2,
+                "label": "City",
+                "parent_field": "address"
+              },
+              {
+                "identifier": "state",
+                "input_type": "string",
+                "field_type": "text",
+                "validation": { "required": true },
+                "serial": 3,
+                "label": "State",
+                "parent_field": "address"
+              },
+              {
+                "identifier": "postal_code",
+                "input_type": "string",
+                "field_type": "text",
+                "validation": { "required": true },
+                "serial": 4,
+                "label": "Postal Code",
+                "parent_field": "address"
+              }
+            ],
+            "validation": { "required": true },
+            "serial": 5,
+            "label": "Address"
+          },
+          {
+            "identifier": "payment_terms",
+            "input_type": "string",
+            "field_type": "list",
+            "validation": {
+              "fixed_list_elements": [
+                "Net 30",
+                "Net 60",
+                "Net 90",
+                "COD",
+                "Prepaid"
+              ]
+            },
+            "serial": 6,
+            "label": "Payment Terms"
+          },
+          {
+            "identifier": "is_active",
+            "input_type": "bool",
+            "field_type": "boolean",
+            "validation": {},
+            "serial": 7,
+            "label": "Active Supplier"
+          }
+        ],
+        "connections": [
+          {
+            "model": "product",
+            "relation": "has_many",
+            "type": "backward",
+            "known_as": "primaryVendor"
+          },
+          {
+            "model": "purchase_order",
+            "relation": "has_many",
+            "type": "backward",
+            "known_as": "orderSupplier"
+          }
+        ],
+        "has_connections": true
+      },
+      {
+        "name": "warehouse",
+        "fields": [
+          {
+            "identifier": "name",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true, "unique": true },
+            "serial": 1,
+            "label": "Warehouse Name"
+          },
+          {
+            "identifier": "code",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true, "unique": true },
+            "serial": 2,
+            "label": "Warehouse Code"
+          },
+          {
+            "identifier": "address",
+            "input_type": "object",
+            "field_type": "object",
+            "sub_field_info": [
+              {
+                "identifier": "street",
+                "input_type": "string",
+                "field_type": "text",
+                "validation": { "required": true },
+                "serial": 1,
+                "label": "Street",
+                "parent_field": "address"
+              },
+              {
+                "identifier": "city",
+                "input_type": "string",
+                "field_type": "text",
+                "validation": { "required": true },
+                "serial": 2,
+                "label": "City",
+                "parent_field": "address"
+              },
+              {
+                "identifier": "location",
+                "input_type": "geo",
+                "field_type": "geo",
+                "validation": {},
+                "serial": 3,
+                "label": "GPS Location",
+                "parent_field": "address"
+              }
+            ],
+            "validation": { "required": true },
+            "serial": 3,
+            "label": "Address"
+          },
+          {
+            "identifier": "manager",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true },
+            "serial": 4,
+            "label": "Manager"
+          },
+          {
+            "identifier": "is_active",
+            "input_type": "bool",
+            "field_type": "boolean",
+            "validation": {},
+            "serial": 5,
+            "label": "Active"
+          }
+        ],
+        "connections": [
+          {
+            "model": "stock_movement",
+            "relation": "has_many",
+            "type": "backward"
+          }
+        ],
+        "has_connections": true
+      },
+      {
+        "name": "stock_movement",
+        "fields": [
+          {
+            "identifier": "movement_type",
+            "input_type": "string",
+            "field_type": "list",
+            "validation": {
+              "required": true,
+              "fixed_list_elements": ["IN", "OUT", "TRANSFER", "ADJUSTMENT"]
+            },
+            "serial": 1,
+            "label": "Movement Type"
+          },
+          {
+            "identifier": "quantity",
+            "input_type": "int",
+            "field_type": "number",
+            "validation": { "required": true },
+            "serial": 2,
+            "label": "Quantity"
+          },
+          {
+            "identifier": "unit_cost",
+            "input_type": "double",
+            "field_type": "number",
+            "validation": {},
+            "serial": 3,
+            "label": "Unit Cost"
+          },
+          {
+            "identifier": "reference",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": {},
+            "serial": 4,
+            "label": "Reference"
+          },
+          {
+            "identifier": "notes",
+            "input_type": "string",
+            "field_type": "multiline",
+            "validation": {},
+            "serial": 5,
+            "label": "Notes"
+          },
+          {
+            "identifier": "movement_date",
+            "input_type": "string",
+            "field_type": "date",
+            "validation": { "required": true },
+            "serial": 6,
+            "label": "Movement Date"
+          },
+          {
+            "identifier": "created_by",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true },
+            "serial": 7,
+            "label": "Created By"
+          }
+        ],
+        "connections": [
+          {
+            "model": "product",
+            "relation": "has_one",
+            "type": "forward"
+          },
+          {
+            "model": "warehouse",
+            "relation": "has_one",
+            "type": "forward"
+          }
+        ],
+        "has_connections": true
+      },
+      {
+        "name": "purchase_order",
+        "fields": [
+          {
+            "identifier": "po_number",
+            "input_type": "string",
+            "field_type": "text",
+            "validation": { "required": true, "unique": true },
+            "serial": 1,
+            "label": "PO Number"
+          },
+          {
+            "identifier": "order_date",
+            "input_type": "string",
+            "field_type": "date",
+            "validation": { "required": true },
+            "serial": 2,
+            "label": "Order Date"
+          },
+          {
+            "identifier": "expected_delivery",
+            "input_type": "string",
+            "field_type": "date",
+            "validation": {},
+            "serial": 3,
+            "label": "Expected Delivery"
+          },
+          {
+            "identifier": "status",
+            "input_type": "string",
+            "field_type": "list",
+            "validation": {
+              "required": true,
+              "fixed_list_elements": [
+                "Draft",
+                "Sent",
+                "Acknowledged",
+                "Delivered",
+                "Cancelled"
+              ]
+            },
+            "serial": 4,
+            "label": "Status"
+          },
+          {
+            "identifier": "total_amount",
+            "input_type": "double",
+            "field_type": "number",
+            "validation": { "required": true },
+            "serial": 5,
+            "label": "Total Amount"
+          },
+          {
+            "identifier": "line_items",
+            "input_type": "repeated",
+            "field_type": "repeated",
+            "sub_field_info": [
+              {
+                "identifier": "_id",
+                "input_type": "string",
+                "field_type": "text",
+                "validation": { "hide": true, "unique": true },
+                "serial": 1,
+                "label": "ID",
+                "system_generated": true,
+                "parent_field": "line_items"
+              },
+              {
+                "identifier": "product_sku",
+                "input_type": "string",
+                "field_type": "text",
+                "validation": { "required": true },
+                "serial": 2,
+                "label": "Product SKU",
+                "parent_field": "line_items"
+              },
+              {
+                "identifier": "quantity",
+                "input_type": "int",
+                "field_type": "number",
+                "validation": { "required": true },
+                "serial": 3,
+                "label": "Quantity",
+                "parent_field": "line_items"
+              },
+              {
+                "identifier": "unit_price",
+                "input_type": "double",
+                "field_type": "number",
+                "validation": { "required": true },
+                "serial": 4,
+                "label": "Unit Price",
+                "parent_field": "line_items"
+              },
+              {
+                "identifier": "total_price",
+                "input_type": "double",
+                "field_type": "number",
+                "validation": { "required": true },
+                "serial": 5,
+                "label": "Total Price",
+                "parent_field": "line_items"
+              }
+            ],
+            "validation": { "required": true },
+            "serial": 6,
+            "label": "Line Items"
+          }
+        ],
+        "connections": [
+          {
+            "model": "supplier",
+            "relation": "has_one",
+            "type": "forward",
+            "known_as": "orderSupplier"
+          }
+        ],
+        "has_connections": true
+      }
+    ]
+  },
+  "settings": {
+    "locals": ["en"]
+  },
+  "roles": {
+    "admin": {
+      "system_generated": true,
+      "is_admin": true
+    },
+    "warehouse_manager": {
+      "api_permissions": {
+        "product": {
+          "read": "all",
+          "create": "all",
+          "update": "all",
+          "delete": "all"
+        },
+        "stock_movement": {
+          "read": "all",
+          "create": "all",
+          "update": "all",
+          "delete": "all"
+        },
+        "warehouse": {
+          "read": "all",
+          "create": "all",
+          "update": "all",
+          "delete": "all"
+        },
+        "purchase_order": {
+          "read": "all",
+          "create": "all",
+          "update": "all",
+          "delete": "all"
+        },
+        "supplier": {
+          "read": "all",
+          "create": "all",
+          "update": "all",
+          "delete": "all"
+        },
+        "category": {
+          "read": "all",
+          "create": "all",
+          "update": "all",
+          "delete": "all"
+        }
+      }
+    },
+    "inventory_clerk": {
+      "api_permissions": {
+        "product": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        },
+        "stock_movement": {
+          "read": "all",
+          "create": "all",
+          "update": "own",
+          "delete": "none"
+        },
+        "warehouse": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        },
+        "purchase_order": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        },
+        "supplier": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        },
+        "category": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        }
+      }
+    },
+    "read_only": {
+      "api_permissions": {
+        "product": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        },
+        "stock_movement": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        },
+        "warehouse": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        },
+        "purchase_order": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        },
+        "supplier": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        },
+        "category": {
+          "read": "all",
+          "create": "none",
+          "update": "none",
+          "delete": "none"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_id": "537ff37f-3616-42bc-8edf-78e2d1f40e08",
+  "expected_delivery": "2025-06-13",
+  "line_items": [
+    {
+      "_id": "Sample _id for array",
+      "product_sku": "Sample product_sku for array",
+      "quantity": 272,
+      "total_price": 189.52166014311774,
+      "unit_price": 876.3513454371468
+    },
+    {
+      "_id": "Sample _id for array",
+      "product_sku": "Sample product_sku for array",
+      "quantity": 56,
+      "total_price": 371.7349341973521,
+      "unit_price": 899.9745238346698
+    },
+    {
+      "_id": "Sample _id for array",
+      "product_sku": "Sample product_sku for array",
+      "quantity": 237,
+      "total_price": 465.0881367246218,
+      "unit_price": 429.7030569899748
+    }
+  ],
+  "order_date": "2024-05-03",
+  "po_number": "Sample po_number for purchase_order",
+  "status": "Acknowledged",
+  "total_amount": 752.7579404744245
+}

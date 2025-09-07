@@ -1,0 +1,13 @@
+{
+  "_id": "bf36101a-af3a-4567-a5c1-16541176748b",
+  "barcode": "Sample barcode for product",
+  "description": "This is sample multiline content.",
+  "is_trackable": true,
+  "max_stock": 321,
+  "name": "Sample product",
+  "reorder_level": 604,
+  "selling_price": 897.1565247818542,
+  "sku": "Sample sku for product",
+  "status": "Active",
+  "unit_cost": 484.0185394207651
+}

@@ -1,0 +1,92 @@
+{
+  "093b7f03-6cfc-47a2-95fc-7b1eec904886": {
+    "supplier": {
+      "id": "7a80ce23-e408-4fab-8fcc-41ea4532e462",
+      "relation_type": "has_one"
+    }
+  },
+  "1ba65104-4696-419d-a75d-f8664019d986": {
+    "supplier": {
+      "id": "23405280-38c4-47f5-afde-4795e1f46388",
+      "relation_type": "has_one"
+    }
+  },
+  "207dcf6f-cdd5-49a7-b92a-47c92a33e393": {
+    "supplier": {
+      "id": "22feb37c-9e99-4e31-b7b1-cf6c19c8a5bb",
+      "relation_type": "has_one"
+    }
+  },
+  "20ea307e-1b7d-4157-a8d4-63ffe4ff664c": {
+    "supplier": {
+      "id": "7d03ac8a-402c-4f38-a77f-a8fbb4385963",
+      "relation_type": "has_one"
+    }
+  },
+  "537ff37f-3616-42bc-8edf-78e2d1f40e08": {
+    "supplier": {
+      "id": "2111dce7-fb1d-4c9c-bf7b-5532e9f6aead",
+      "relation_type": "has_one"
+    }
+  },
+  "695d4d69-4d6b-4d20-a515-4e599a00c5f8": {
+    "supplier": {
+      "id": "fc9a40cb-336b-4edf-96d0-8d8b404f9646",
+      "relation_type": "has_one"
+    }
+  },
+  "6f5e1099-4a3c-4bc7-b977-86b2d3587216": {
+    "supplier": {
+      "id": "62f30ad5-ec66-41a8-913b-82641b4bdced",
+      "relation_type": "has_one"
+    }
+  },
+  "79ea0556-b3e7-4e87-89ee-b4295297dc44": {
+    "supplier": {
+      "id": "93999820-99a3-4c36-8a40-9e101f443d27",
+      "relation_type": "has_one"
+    }
+  },
+  "7d59b076-b2dc-4982-82e4-4e41c4283d01": {
+    "supplier": {
+      "id": "fc9a40cb-336b-4edf-96d0-8d8b404f9646",
+      "relation_type": "has_one"
+    }
+  },
+  "855b9aca-d348-4234-bff8-d542f0028ca3": {
+    "supplier": {
+      "id": "ae1058b6-a2ac-4802-b329-a0eea8da3068",
+      "relation_type": "has_one"
+    }
+  },
+  "98711400-d327-45e6-ac3e-9d1ce690e2a5": {
+    "supplier": {
+      "id": "23405280-38c4-47f5-afde-4795e1f46388",
+      "relation_type": "has_one"
+    }
+  },
+  "99d45050-bf1f-44b4-80d4-100c99c6ea14": {
+    "supplier": {
+      "id": "ae1058b6-a2ac-4802-b329-a0eea8da3068",
+      "relation_type": "has_one"
+    }
+  },
+  "bd3ba939-9675-4e32-aa24-cbbbe3a4d707": {
+    "supplier": {
+      "id": "7d03ac8a-402c-4f38-a77f-a8fbb4385963",
+      "relation_type": "has_one"
+    }
+  },
+  "bd7bd098-2bcd-40e8-806f-49a4a01967c1": {
+    "supplier": {
+      "id": "10466cce-e39d-44eb-b4e0-7433ccf9defb",
+      "relation_type": "has_one"
+    }
+  },
+  "c5e3145f-5a65-4baa-963b-83f86bc32dbb": {
+    "supplier": {
+      "id": "23405280-38c4-47f5-afde-4795e1f46388",
+      "relation_type": "has_one"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "_id": "80067110-3712-4833-9044-7540859c0898",
+  "created_by": "Sample created_by for stock_movement",
+  "movement_date": "2025-03-19",
+  "movement_type": "TRANSFER",
+  "notes": "This is sample multiline content.",
+  "quantity": 691,
+  "reference": "Sample reference for stock_movement",
+  "unit_cost": 892.6821501534954
+}

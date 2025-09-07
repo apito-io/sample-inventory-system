@@ -1,0 +1,17 @@
+{
+  "_id": "093b7f03-6cfc-47a2-95fc-7b1eec904886",
+  "expected_delivery": "2025-05-21",
+  "line_items": [
+    {
+      "_id": "Sample _id for array",
+      "product_sku": "Sample product_sku for array",
+      "quantity": 747,
+      "total_price": 709.8991719993275,
+      "unit_price": 44.252409362938806
+    }
+  ],
+  "order_date": "2025-06-23",
+  "po_number": "Sample po_number for purchase_order",
+  "status": "Sent",
+  "total_amount": 373.7905714485216
+}

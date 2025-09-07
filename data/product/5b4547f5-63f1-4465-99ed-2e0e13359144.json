@@ -1,0 +1,13 @@
+{
+  "_id": "5b4547f5-63f1-4465-99ed-2e0e13359144",
+  "barcode": "Sample barcode for product",
+  "description": "This is sample multiline content.",
+  "is_trackable": false,
+  "max_stock": 178,
+  "name": "Sample product",
+  "reorder_level": 773,
+  "selling_price": 512.4583336662021,
+  "sku": "Sample sku for product",
+  "status": "Out of Stock",
+  "unit_cost": 135.20667268831028
+}

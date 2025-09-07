@@ -1,0 +1,15 @@
+{
+  "_id": "62f30ad5-ec66-41a8-913b-82641b4bdced",
+  "address": {
+    "city": "Sample city for object",
+    "postal_code": "Sample postal_code for object",
+    "state": "Sample state for object",
+    "street": "Sample street for object"
+  },
+  "company_name": "Sample company_name for supplier",
+  "contact_person": "Sample contact_person for supplier",
+  "email": "user@sample.net",
+  "is_active": true,
+  "payment_terms": "Net 90",
+  "phone": "Sample phone for supplier"
+}

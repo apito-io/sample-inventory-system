@@ -1,0 +1,10 @@
+{
+  "_id": "516daa77-d2bf-4632-8a9f-a669f721d942",
+  "created_by": "Sample created_by for stock_movement",
+  "movement_date": "2024-10-23",
+  "movement_type": "ADJUSTMENT",
+  "notes": "This is sample multiline content.",
+  "quantity": 368,
+  "reference": "Sample reference for stock_movement",
+  "unit_cost": 935.951617612403
+}

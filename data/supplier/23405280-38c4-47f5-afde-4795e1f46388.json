@@ -1,0 +1,15 @@
+{
+  "_id": "23405280-38c4-47f5-afde-4795e1f46388",
+  "address": {
+    "city": "Sample city for object",
+    "postal_code": "Sample postal_code for object",
+    "state": "Sample state for object",
+    "street": "Sample street for object"
+  },
+  "company_name": "Sample company_name for supplier",
+  "contact_person": "Sample contact_person for supplier",
+  "email": "sample@demo.org",
+  "is_active": false,
+  "payment_terms": "Prepaid",
+  "phone": "Sample phone for supplier"
+}
