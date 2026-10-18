@@ -1,6 +1,6 @@
 # Inventory Management System - Apito Engine Template
 
-📦 **A comprehensive inventory management system with warehouse tracking, supplier management, and geo-location features**
+📦 **An inventory management system with warehouse tracking, supplier management, and geo-location features**
 
 [![Apito Engine](https://img.shields.io/badge/Apito-Engine-blue?style=flat&logo=graphql)](https://apito.io)
 [![Project Type](https://img.shields.io/badge/Project%20Type-General-green?style=flat)](#project-type)
